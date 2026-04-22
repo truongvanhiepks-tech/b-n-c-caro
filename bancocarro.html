@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <h1>Caro Game Simple</h1>
+        <div id="carogame"></div>
+        <button onclick="thaydoi()">Thay đổi</button>
+        <script>
+            let a = document.getElementById("carogame").value;
+            let b = [];
+            let dulieu = "";
+            for (let i = 0; i < 5; i++) {
+                b[i] = new Array(0, 0, 0, 0, 0);
+            }
+            for (let i = 0; i < 5; i++) {
+                dulieu += "<br>";
+                for (let j = 0; j < 5; j++) {
+                    dulieu += b[i][j] + "&nbsp;&nbsp";
+                }
+            }
+
+            document.getElementById("carogame").innerHTML = dulieu;
+            function thaydoi() {
+                let c = +prompt("nhập x");
+                let d = +prompt("nhập y");
+                dulieu = "";
+                b[c][d] = "x";
+                for (let i = 0; i < 5; i++) {
+                    dulieu += "<br/>";
+                    for (let j = 0; j < 5; j++) {
+                        dulieu += b[i][j] + "&nbsp;&nbsp;&nbsp;&nbsp";
+                    }
+                }
+                document.getElementById("carogame").innerHTML =
+                    "<hr/>" + dulieu;
+            }
+        </script>
+    </body>
+</html>
